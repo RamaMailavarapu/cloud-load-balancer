@@ -1,0 +1,44 @@
+version: "3.9"
+
+services:
+
+  mqtt:
+    image: eclipse-mosquitto:2
+    container_name: cwk-mqtt
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mqtt/mosquitto.conf:/mosquitto/config/mosquitto.conf
+    restart: always
+
+  mysql:
+    image: mysql:8
+    container_name: cwk-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: file_partition_db
+      MYSQL_USER: cwkapp
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    ports:
+      - "3306:3306"
+    restart: always
+
+  fs1:
+    image: ubuntu
+    container_name: fs-1
+    command: sleep infinity
+
+  fs2:
+    image: ubuntu
+    container_name: fs-2
+    command: sleep infinity
+
+  fs3:
+    image: ubuntu
+    container_name: fs-3
+    command: sleep infinity
+
+  fs4:
+    image: ubuntu
+    container_name: fs-4
+    command: sleep infinity

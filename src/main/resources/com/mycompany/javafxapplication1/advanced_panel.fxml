@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.mycompany.javafxapplication1.AdvancedPanelController">
+
+    <!-- LEFT: Dashboard navigation -->
+    <left>
+        <VBox spacing="10" prefWidth="180.0" style="-fx-background-color: #f0f0f0;">
+            <children>
+                <Label text="Dashboard"
+                       style="-fx-font-size: 16; -fx-font-weight: bold;"
+                       VBox.vgrow="NEVER"/>
+
+                <Button fx:id="fileBtn"
+                        text="File Management"
+                        maxWidth="Infinity"
+                        onAction="#handleFileManagement"/>
+
+                <!-- Current section: Advanced Panel -->
+                <Button fx:id="advancedBtn"
+                        text="Advanced Panel"
+                        maxWidth="Infinity"/>
+            
+                <Pane VBox.vgrow="ALWAYS"/>
+
+                <Label fx:id="loggedInLabel"
+                       text="Logged in as:"
+                       style="-fx-font-size: 11; -fx-text-fill: #555555;"/>
+
+                <Button fx:id="logoutBtn"
+                        text="Logout"
+                        maxWidth="Infinity"
+                        onAction="#handleLogout"/>
+            </children>
+
+            <padding>
+                <Insets top="10.0" right="10.0" bottom="10.0" left="10.0"/>
+            </padding>
+        </VBox>
+    </left>
+
+    <!-- CENTER: Advanced Panel content -->
+    <center>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/>
+            </padding>
+
+            <children>
+
+                <Label text="Advanced Panel"
+                       style="-fx-font-size: 20; -fx-font-weight: bold;"/>
+
+                <!-- TabPane for Advanced features -->
+                <TabPane fx:id="advancedTabPane" prefHeight="400.0">
+                    <tabs>
+
+                        <!-- ============================
+                             USER MANAGEMENT TAB
+                             ============================ -->
+                        <Tab fx:id="userManagementTab"
+                             text="User Management"
+                             closable="false">
+                            <content>
+                                <VBox spacing="10">
+                                    <padding>
+                                        <Insets top="10.0" right="10.0" bottom="10.0" left="10.0"/>
+                                    </padding>
+
+                                    <children>
+
+                                        <TableView fx:id="userTableView"
+                                                   prefHeight="250.0"
+                                                   VBox.vgrow="ALWAYS">
+                                            <columns>
+                                                <TableColumn fx:id="colUser" text="User" prefWidth="180.0"/>
+                                                <TableColumn fx:id="colPass" text="Pass" prefWidth="380.0"/>
+                                                <TableColumn fx:id="colRole" text="Role" prefWidth="120.0"/>
+                                            </columns>
+                                        </TableView>
+
+                                        <Label text="Admin Controls - Select a user from the table above."
+                                               style="-fx-font-size: 11; -fx-text-fill: grey;"/>
+
+                                        <HBox spacing="10">
+                                            <children>
+                                                <Button fx:id="promoteBtn"
+                                                        text="Promote to Admin"
+                                                        onAction="#handlePromote"/>
+
+                                                <Button fx:id="demoteBtn"
+                                                        text="Demote to Standard"
+                                                        onAction="#handleDemote"/>
+
+                                                <Button fx:id="deleteUserBtn"
+                                                        text="Delete User Account"
+                                                        onAction="#handleDeleteUser"/>
+
+                                                <Region HBox.hgrow="ALWAYS"/>
+
+                                                <Button fx:id="refreshBtn"
+                                                        text="Refresh"
+                                                        onAction="#handleRefresh"/>
+                                            </children>
+                                        </HBox>
+
+                                    </children>
+                                </VBox>
+                            </content>
+                        </Tab>
+
+                        <!-- ============================
+                             HOST MANAGER TAB
+                             ============================ -->
+                        <Tab fx:id="hostManagerTab"
+                             text="Host Manager"
+                             closable="false">
+                            <content>
+                                <VBox spacing="10">
+                                    <padding>
+                                        <Insets top="10.0" right="10.0" bottom="10.0" left="10.0"/>
+                                    </padding>
+
+                                    <children>
+
+                                        <Label text="Host Manager - Container Scaling"
+                                               style="-fx-font-size: 14; -fx-font-weight: bold;"/>
+
+                                        <Label text="This tab translates scaling requests into Docker commands using PowerShell." 
+                                               style="-fx-font-size: 11; -fx-text-fill: grey;"/>
+
+                                        <!-- Service name + scale controls -->
+                                        <GridPane hgap="10" vgap="10">
+                                            <columnConstraints>
+                                                <ColumnConstraints prefWidth="120.0"/>
+                                                <ColumnConstraints prefWidth="200.0"/>
+                                            </columnConstraints>
+
+                                            <children>
+                                                <Label text="Service name:"
+                                                       GridPane.rowIndex="0"
+                                                       GridPane.columnIndex="0"/>
+
+                                                <TextField fx:id="hmServiceField"
+                                                           promptText="e.g. web"
+                                                           GridPane.rowIndex="0"
+                                                           GridPane.columnIndex="1"/>
+
+                                                <Label text="Desired replicas:"
+                                                       GridPane.rowIndex="1"
+                                                       GridPane.columnIndex="0"/>
+
+                                                <TextField fx:id="hmScaleField"
+                                                           promptText="e.g. 3"
+                                                           GridPane.rowIndex="1"
+                                                           GridPane.columnIndex="1"/>
+                                            </children>
+                                        </GridPane>
+
+                                        <!-- Host Manager buttons -->
+                                        <HBox spacing="10">
+    <children>
+       
+
+        
+
+        <!-- Simulated load-based scaling -->
+        <Button text="Simulate HIGH load"
+                onAction="#handleSimulateHighLoad"/>
+
+        <Button text="Simulate LOW load"
+                onAction="#handleSimulateLowLoad"/>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Label text="Backend: docker / docker compose via PowerShell"
+               style="-fx-font-size: 10; -fx-text-fill: grey;"/>
+    </children>
+</HBox>
+
+
+                                        <!-- Output area -->
+                                        <Label text="Output / Logs:"
+                                               style="-fx-font-size: 12; -fx-font-weight: bold;"/>
+
+                                        <TextArea fx:id="hmOutputArea"
+                                                  prefRowCount="10"
+                                                  editable="false"
+                                                  wrapText="true"
+                                                  VBox.vgrow="ALWAYS"/>
+
+                                    </children>
+                                </VBox>
+                            </content>
+                        </Tab>
+
+                        <!-- ============================
+                             FILE SETTINGS TAB (placeholder)
+                             ============================ -->
+                        
+
+                    </tabs>
+                </TabPane>
+
+            </children>
+        </VBox>
+    </center>
+
+</BorderPane>

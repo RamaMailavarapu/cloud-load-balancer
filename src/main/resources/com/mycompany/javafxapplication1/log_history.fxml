@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.mycompany.javafxapplication1.LogHistoryController">
+
+    <top>
+        <Label text="Audit Log History (Admin Only)"
+               style="-fx-font-size: 18; -fx-font-weight: bold;"
+               BorderPane.alignment="CENTER"/>
+    </top>
+
+    <center>
+<TableView fx:id="logTable">
+    <columns>
+        <TableColumn fx:id="colTimestamp" text="Timestamp"/>
+        <TableColumn fx:id="colLevel" text="Level"/>
+        <TableColumn fx:id="colUser" text="User"/>
+        <TableColumn fx:id="colAction" text="Action"/>
+        <TableColumn fx:id="colDetails" text="Details"/>
+    </columns>
+</TableView>
+
+    </center>
+
+    <padding>
+        <Insets top="15" right="15" bottom="15" left="15"/>
+    </padding>
+
+</BorderPane>

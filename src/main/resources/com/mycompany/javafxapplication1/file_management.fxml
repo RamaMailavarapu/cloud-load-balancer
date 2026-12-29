@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.mycompany.javafxapplication1.FileManagementController">
+
+    <!-- LEFT: Dashboard navigation -->
+    <left>
+        <VBox spacing="10" prefWidth="200.0" styleClass="sidebar">
+
+            <padding>
+                <Insets top="10.0" right="10.0" bottom="10.0" left="10.0"/>
+            </padding>
+
+            <children>
+                <!-- Title -->
+                <Label text="Dashboard"
+                       style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+
+                <!-- Mode + Status row -->
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label fx:id="modeLabel"
+                    text="Mode: Online"
+                    wrapText="true"
+                    prefWidth="140"
+                    minWidth="140"
+                    style="-fx-text-fill: #555555;"/>
+
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="statusLabel" text="Ready" style="-fx-text-fill: #555555;"/>
+                </HBox>
+
+                <Separator/>
+
+                <Button fx:id="accountBtn"
+                        text="Account Management"
+                        maxWidth="Infinity"
+                        onAction="#handleAccountManagement"/>
+
+                <Button fx:id="fileBtn"
+                        text="File Management"
+                        maxWidth="Infinity"
+                        onAction="#handleFileManagement"/>
+
+                <Button fx:id="terminalBtn"
+                        text="Terminal"
+                        maxWidth="Infinity"
+                        onAction="#handleTerminal"/>
+
+                <Button fx:id="advancedBtn"
+                        text="Advanced Panel"
+                        maxWidth="Infinity"
+                        onAction="#handleAdvancedPanel"/>
+                
+                <Button fx:id="logHistoryBtn"
+                        text="Log History"
+                        maxWidth="Infinity"
+                        onAction="#handleLogHistory"/>
+
+
+                <Pane VBox.vgrow="ALWAYS"/>
+
+                <Label fx:id="loggedInLabel"
+                       text="Logged in as:"
+                       style="-fx-font-size: 11; -fx-text-fill: #555555;"/>
+
+                <Button fx:id="logoutBtn"
+                        text="Logout"
+                        maxWidth="Infinity"
+                        onAction="#handleLogout"/>
+                
+                <VBox spacing="8" alignment="CENTER_LEFT">
+
+    <Button text="Upload (Partitioned)"
+            onAction="#handleUploadPartitioned"
+            prefWidth="220"/>
+
+    <Button text="Download (Reconstruct)"
+            onAction="#handleDownloadPartitioned"
+            prefWidth="220"/>
+
+    <Button text="Secure Upload"
+            fx:id="secureUploadBtn"
+            onAction="#handleSecureUpload"
+            prefWidth="220"/>
+
+    <Button text="Secure Download"
+            fx:id="secureDownloadBtn"
+            onAction="#handleSecureDownload"
+            prefWidth="220"/>
+
+</VBox>
+
+
+
+            </children>
+        </VBox>
+    </left>
+
+    <!-- CENTER: File Management panel -->
+    <center>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/>
+            </padding>
+
+            <children>
+
+                <Label text="File Management"
+                       style="-fx-font-size: 20; -fx-font-weight: bold;"/>
+
+                <!-- File name field -->
+                <GridPane hgap="10" vgap="10">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="80.0"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+
+                    <children>
+                        <Label text="File Name:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <TextField fx:id="fileNameField"
+                                   promptText="Enter file name"
+                                   GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    </children>
+                </GridPane>
+
+                <SplitPane orientation="HORIZONTAL" prefHeight="320.0">
+                    <items>
+                        <!-- left: table of files -->
+                        <VBox spacing="5">
+                            <children>
+                                <Label text="Files:"/>
+                                <TableView fx:id="fileTableView" prefHeight="280.0" VBox.vgrow="ALWAYS">
+                                    <columns>
+                                        <TableColumn fx:id="colFileName" text="Name" prefWidth="200.0"/>
+                                        <TableColumn fx:id="colFileSize" text="Size" prefWidth="120.0"/>
+                                        <TableColumn fx:id="colOwner"   text="Owner" prefWidth="140.0"/>
+                                    </columns>
+                                </TableView>
+                            </children>
+                        </VBox>
+
+                        <!-- right: content editor -->
+                        <VBox spacing="5">
+                            <children>
+                                <Label text="Content:"/>
+                                <TextArea fx:id="fileContentArea"
+                                          prefRowCount="14"
+                                          wrapText="true"/>
+                            </children>
+                        </VBox>
+                    </items>
+                </SplitPane>
+
+                <!-- Buttons: New, Save, Delete, Share -->
+                <HBox spacing="10">
+                    <children>
+                        <Button fx:id="newBtn" text="New" onAction="#handleNew"/>
+                        <Button fx:id="saveBtn" text="Save (Create / Update)" onAction="#handleSave"/>
+                        <Button fx:id="deleteBtn" text="Delete" onAction="#handleDelete"/>
+                        <Button fx:id="shareBtn" text="Share" onAction="#handleShare"/>
+                    </children>
+                </HBox>
+
+            </children>
+        </VBox>
+    </center>
+
+</BorderPane>

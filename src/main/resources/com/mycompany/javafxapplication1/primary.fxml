@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/8"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.mycompany.javafxapplication1.PrimaryController"
+      alignment="CENTER"
+      spacing="20.0">
+    <children>
+        <Label text="User Login" style="-fx-font-size: 20; -fx-font-weight: bold;"/>
+
+        <GridPane alignment="CENTER" hgap="10" vgap="10">
+            <columnConstraints>
+                <ColumnConstraints minWidth="80.0" />
+                <ColumnConstraints minWidth="200.0" />
+            </columnConstraints>
+
+            <rowConstraints>
+                <RowConstraints minHeight="30.0" />
+                <RowConstraints minHeight="30.0" />
+                <RowConstraints minHeight="40.0" />
+            </rowConstraints>
+
+            <children>
+                <Label text="User" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="userTextField"
+                           GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Password" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <PasswordField fx:id="passPasswordField"
+                               GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Button fx:id="registerBtn"
+                        text="Register"
+                        onAction="#registerBtnHandler"
+                        GridPane.rowIndex="2" GridPane.columnIndex="0"
+                        GridPane.halignment="CENTER"/>
+
+                <Button fx:id="primaryButton"
+                        text="Login"
+                        onAction="#switchToSecondary"
+                        GridPane.rowIndex="2" GridPane.columnIndex="1"
+                        GridPane.halignment="CENTER"/>
+            </children>
+        </GridPane>
+    </children>
+    <padding>
+        <Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/>
+    </padding>
+</VBox>

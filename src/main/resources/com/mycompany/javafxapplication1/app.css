@@ -1,0 +1,8 @@
+.root {
+    -fx-font-family: "System";
+    -fx-font-size: 13px;
+}
+
+/* DO NOT set background colors */
+/* DO NOT style buttons */
+/* DO NOT override controls */

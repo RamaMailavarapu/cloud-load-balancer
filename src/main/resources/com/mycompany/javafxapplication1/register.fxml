@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.text.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/8"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.mycompany.javafxapplication1.RegisterController">
+   <children>
+      <GridPane alignment="CENTER" layoutY="124.0" prefHeight="200.0" prefWidth="600.0" hgap="10" vgap="10">
+        <columnConstraints>
+          <ColumnConstraints minWidth="120.0" />
+          <ColumnConstraints minWidth="200.0" />
+        </columnConstraints>
+        <rowConstraints>
+          <RowConstraints minHeight="30.0" />
+          <RowConstraints minHeight="30.0" />
+          <RowConstraints minHeight="30.0" />
+          <RowConstraints minHeight="30.0" />
+          <RowConstraints minHeight="30.0" />
+          <RowConstraints minHeight="40.0" />
+        </rowConstraints>
+         <children>
+            <Label text="User name" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="userTextField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="Password" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <PasswordField fx:id="passPasswordField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="Re-type password" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <PasswordField fx:id="rePassPasswordField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+            <Button fx:id="selectBtn"
+                    text="Select File Name"
+                    onAction="#selectBtnHandler"
+                    GridPane.rowIndex="3" GridPane.columnIndex="1"
+                    GridPane.halignment="CENTER"/>
+
+            <Text fx:id="fileText"
+                  text="Select File."
+                  GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+            <Button fx:id="registerBtn"
+                    text="Register"
+                    onAction="#registerBtnHandler"
+                    GridPane.rowIndex="5" GridPane.columnIndex="0"
+                    GridPane.halignment="CENTER"/>
+
+            <Button fx:id="backLoginBtn"
+                    text="Return to Login Page"
+                    onAction="#backLoginBtnHandler"
+                    GridPane.rowIndex="5" GridPane.columnIndex="1"
+                    GridPane.halignment="CENTER"/>
+         </children>
+      </GridPane>
+      <Label layoutX="240.0" layoutY="80.0" text="Register New User" style="-fx-font-size: 20; -fx-font-weight: bold;"/>
+   </children>
+</AnchorPane>

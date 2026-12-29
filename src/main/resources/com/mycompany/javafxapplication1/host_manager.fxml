@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.mycompany.javafxapplication1.HostManagerController">
+
+    <!-- Left: navigation menu -->
+    <left>
+        <VBox spacing="10.0" padding="10.0">
+            <children>
+                <Label text="Menu" style="-fx-font-weight: bold; -fx-font-size: 14;" />
+                <Button fx:id="accountBtn" text="Account Management"
+                        onAction="#handleAccountManagement" maxWidth="Infinity" />
+                <Button fx:id="fileBtn" text="File Management"
+                        onAction="#handleFileManagement" maxWidth="Infinity" />
+                <Button fx:id="terminalBtn" text="Terminal"
+                        onAction="#handleTerminal" maxWidth="Infinity" />
+                <Button fx:id="advancedBtn" text="Advanced Panel"
+                        onAction="#handleAdvancedPanel" maxWidth="Infinity" />
+                <Button fx:id="logoutBtn" text="Logout"
+                        onAction="#handleLogout" maxWidth="Infinity" />
+            </children>
+        </VBox>
+    </left>
+
+    <!-- Center: Host Manager UI -->
+    <center>
+        <VBox spacing="10.0" padding="20.0">
+            <children>
+                <Label fx:id="loggedInLabel" text="Logged in as: " />
+                <Label text="Host Manager" style="-fx-font-size: 18; -fx-font-weight: bold;" />
+
+                <GridPane hgap="10.0" vgap="10.0">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="30.0" />
+                        <ColumnConstraints percentWidth="70.0" />
+                    </columnConstraints>
+                    <children>
+                        <Label text="Docker Image:" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+                        <TextField fx:id="imageField"
+                                   promptText="e.g. nginx, httpd"
+                                   GridPane.rowIndex="0" GridPane.columnIndex="1" />
+
+                        <Label text="Service / Prefix:" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+                        <TextField fx:id="serviceField"
+                                   promptText="e.g. webapp"
+                                   GridPane.rowIndex="1" GridPane.columnIndex="1" />
+
+                        <Label text="Desired Scale:" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+                        <TextField fx:id="scaleField"
+                                   promptText="e.g. 3"
+                                   GridPane.rowIndex="2" GridPane.columnIndex="1" />
+                    </children>
+                </GridPane>
+
+                <HBox spacing="10.0">
+                    <children>
+                        <Button text="List Containers"
+                                onAction="#handleListContainers" />
+                        <Button text="Apply Scaling"
+                                onAction="#handleApplyScaling" />
+                        <Button text="Run Single Container"
+                                onAction="#handleRunSingleContainer" />
+                    </children>
+                </HBox>
+
+                <Label text="Output / Logs:" />
+                <TextArea fx:id="outputArea"
+                          prefRowCount="15"
+                          wrapText="true"
+                          VBox.vgrow="ALWAYS" />
+            </children>
+        </VBox>
+    </center>
+
+</BorderPane>

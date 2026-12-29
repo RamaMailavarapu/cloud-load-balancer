@@ -1,0 +1,13 @@
+target/
+nbproject/
+nbactions.xml
+dependency-reduced-pom.xml
+.env
+.salt
+*.db
+*.db-shm
+*.db-wal
+*.log
+*.log.*
+user_files/
+java-load-balancer-*/
